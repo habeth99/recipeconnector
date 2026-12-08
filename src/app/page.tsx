@@ -7,7 +7,7 @@ import { auth } from "@/lib/auth";
 export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 p-8">
-      <h1 className="text-3xl font-semibold">Recipe Connector</h1>
+      <h1 className="font-display text-4xl font-semibold">Recipe Connector</h1>
       <p className="text-muted">
         Save, search, and edit your recipes — here and from ChatGPT.
       </p>
@@ -26,13 +26,13 @@ async function SessionPanel() {
       <div className="flex gap-3">
         <Link
           href="/sign-in"
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 font-medium text-on-primary hover:bg-primary-hover"
         >
           Sign in
         </Link>
         <Link
           href="/sign-up"
-          className="rounded-md border border-line px-4 py-2 text-sm"
+          className="inline-flex h-11 items-center justify-center rounded-full border border-border px-5 font-medium hover:border-primary"
         >
           Create an account
         </Link>
@@ -48,7 +48,7 @@ async function SessionPanel() {
       <div className="flex gap-3">
         <Link
           href="/recipes"
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 font-medium text-on-primary hover:bg-primary-hover"
         >
           My recipes
         </Link>

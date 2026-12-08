@@ -35,7 +35,7 @@ async function RecipeDetail({
   return (
     <article className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold">{recipe.title}</h1>
+        <h1 className="font-display text-4xl font-semibold">{recipe.title}</h1>
         {recipe.description && (
           <p className="text-muted">
             {recipe.description}
@@ -92,7 +92,7 @@ async function RecipeDetail({
       <div className="flex gap-3">
         <Link
           href={`/recipes/${recipe.id}/edit`}
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 font-medium text-on-primary hover:bg-primary-hover"
         >
           Edit
         </Link>

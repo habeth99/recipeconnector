@@ -9,7 +9,7 @@ export default function EditRecipePage({
 }: PageProps<"/recipes/[id]/edit">) {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-8">
-      <h1 className="text-3xl font-semibold">Edit recipe</h1>
+      <h1 className="font-display text-4xl font-semibold">Edit recipe</h1>
       <Suspense fallback={<p className="text-muted">Loading recipe…</p>}>
         <EditForm params={params} />
       </Suspense>
