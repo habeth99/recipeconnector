@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
 export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const isSignUp = mode === "sign-up";
+  // Present when an app like ChatGPT sent the user here to sign in; must survive switching forms.
+  const oauthQuery = searchParams.has("sig") ? `?${searchParams}` : "";
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -19,26 +22,29 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
 
     setPending(true);
     setError(null);
-    const { error } = isSignUp
+    const { data, error } = isSignUp
       ? await authClient.signUp.email({
           email,
           password,
           name: String(form.get("name")),
         })
       : await authClient.signIn.email({ email, password });
-    setPending(false);
 
     if (error) {
+      setPending(false);
       setError(error.message ?? "Something went wrong. Please try again.");
       return;
     }
+    // The auth client is already navigating to the consent page or back to the app.
+    if ((data as { redirect?: boolean } | null)?.redirect) return;
+    setPending(false);
     router.push("/recipes");
     router.refresh();
   }
 
   return (
     <form onSubmit={onSubmit} className="flex w-full max-w-sm flex-col gap-4">
-      <h1 className="text-2xl font-semibold">
+      <h1 className="font-display text-3xl font-semibold">
         {isSignUp ? "Create your account" : "Sign in"}
       </h1>
 
@@ -89,7 +95,10 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
 
       <p className="text-sm text-muted">
         {isSignUp ? "Already have an account? " : "New here? "}
-        <Link href={isSignUp ? "/sign-in" : "/sign-up"} className="underline">
+        <Link
+          href={`${isSignUp ? "/sign-in" : "/sign-up"}${oauthQuery}`}
+          className="underline"
+        >
           {isSignUp ? "Sign in" : "Create an account"}
         </Link>
       </p>
